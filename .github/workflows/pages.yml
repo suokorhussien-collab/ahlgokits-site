@@ -8,7 +8,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           base64 -d og-cover.png.b64 > og-cover.png
-          mkdir out && cp -r index.html styles.css app.js refund-policy.html privacy-policy.html terms.html robots.txt sitemap.xml .nojekyll og-cover.png out/
+          base64 -d favicon.ico.b64 > favicon.ico
+          mkdir out && cp -r index.html styles.css app.js refund-policy.html privacy-policy.html terms.html robots.txt sitemap.xml .nojekyll og-cover.png favicon.ico favicon.svg checkout-config.js out/
           cd out && git init -b gh-pages && git add -A
           git -c user.name=ahlgokits-bot -c user.email=bot@users.noreply.github.com commit -m deploy
           git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} gh-pages

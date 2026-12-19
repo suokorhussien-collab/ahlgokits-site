@@ -63,4 +63,37 @@
       }
     });
   });
+
+  // Central checkout wiring (window.AHL_CHECKOUT_CONFIG from checkout-config.js)
+  (function () {
+    var cfg = window.AHL_CHECKOUT_CONFIG;
+    if (!cfg || !cfg.products) return;
+    var mode = cfg.mode || "etsy_fallback";
+    var needPayhip = false;
+    document.querySelectorAll("a[data-checkout-key]").forEach(function (a) {
+      var key = a.getAttribute("data-checkout-key");
+      if (key === "store") { if (cfg.storeUrl) a.href = cfg.storeUrl; return; }
+      var p = cfg.products[key];
+      if (!p) return;
+      if (mode === "payhip_embedded" && p.payhipProductKey) {
+        a.href = "https://payhip.com/b/" + p.payhipProductKey;
+        a.classList.add((cfg.payhip && cfg.payhip.buttonClass) || "payhip-buy-button");
+        a.setAttribute("data-product", p.payhipProductKey);
+        a.setAttribute("data-theme", (cfg.payhip && cfg.payhip.theme) || "none");
+        a.removeAttribute("target");
+        needPayhip = true;
+      } else if (mode === "stripe_direct" && p.stripeLink) {
+        a.href = p.stripeLink;
+        a.removeAttribute("target");
+      } else if (p.fallbackUrl) {
+        a.href = p.fallbackUrl;
+      }
+    });
+    if (needPayhip && cfg.payhip && cfg.payhip.scriptUrl) {
+      var s = document.createElement("script");
+      s.src = cfg.payhip.scriptUrl;
+      s.async = true;
+      document.body.appendChild(s);
+    }
+  })();
 })();
