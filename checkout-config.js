@@ -7,6 +7,13 @@
  * Any product with an empty slot keeps its fallbackUrl automatically.
  */
 window.AHL_CHECKOUT_CONFIG = {
+  "socialLinks": {
+    "pinterest": { "label": "Pinterest", "url": "" },
+    "youtube": { "label": "YouTube", "url": "" },
+    "instagram": { "label": "Instagram", "url": "" },
+    "tiktok": { "label": "TikTok", "url": "" },
+    "facebook": { "label": "Facebook", "url": "" }
+  },
   "mode": "etsy_fallback",
   "storeUrl": "https://www.etsy.com/shop/AHLGoKits",
   "payhip": {

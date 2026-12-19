@@ -97,3 +97,16 @@
     }
   })();
 })();
+(function () {
+  var cfg = window.AHL_CHECKOUT_CONFIG;
+  var links = (cfg && cfg.socialLinks) || {};
+  document.querySelectorAll("a[data-social-key]").forEach(function (a) {
+    var s = links[a.getAttribute("data-social-key")];
+    if (s && /^https:\/\//.test(s.url || "")) {
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.removeAttribute("aria-disabled"); a.removeAttribute("role");
+      var t = "AHLGoKits on " + (s.label || "");
+      a.title = t; a.setAttribute("aria-label", t); a.classList.add("is-live");
+    }
+  });
+})();
