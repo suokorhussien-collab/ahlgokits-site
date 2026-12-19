@@ -3,7 +3,9 @@
  * mode:
  *   "etsy_fallback"   — current: buttons open the official marketplace listing (fallbackUrl).
  *   "payhip_embedded" — Phase 1: fill payhipProductKey per product; buttons open Payhip embedded checkout on-site.
- *   "stripe_direct"   — Phase 2: fill stripeLink (Stripe Payment Link URL) per product.
+ *   "stripe_payment_links" — Phase 2: paste each Stripe Payment Link (https://buy.stripe.com/...) into
+ *                       stripeLinks below, keyed by product id (or per-product stripeLink). 1-file switch.
+ *   ("stripe_direct" is kept as a legacy alias of "stripe_payment_links".)
  * Any product with an empty slot keeps its fallbackUrl automatically.
  */
 window.AHL_CHECKOUT_CONFIG = {
@@ -12,9 +14,11 @@ window.AHL_CHECKOUT_CONFIG = {
     "youtube": { "label": "YouTube", "url": "" },
     "instagram": { "label": "Instagram", "url": "" },
     "tiktok": { "label": "TikTok", "url": "" },
-    "facebook": { "label": "Facebook", "url": "" }
+    "facebook": { "label": "Facebook", "url": "" },
+    "x": { "label": "X", "url": "" }
   },
   "mode": "etsy_fallback",
+  "stripeLinks": {},
   "storeUrl": "https://www.etsy.com/shop/AHLGoKits",
   "payhip": {
     "scriptUrl": "https://payhip.com/payhip.js",

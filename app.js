@@ -82,8 +82,8 @@
         a.setAttribute("data-theme", (cfg.payhip && cfg.payhip.theme) || "none");
         a.removeAttribute("target");
         needPayhip = true;
-      } else if (mode === "stripe_direct" && p.stripeLink) {
-        a.href = p.stripeLink;
+      } else if ((mode === "stripe_payment_links" || mode === "stripe_direct") && /^https:\/\/(buy|checkout)\.stripe\.com\//.test((cfg.stripeLinks && cfg.stripeLinks[key]) || p.stripeLink || "")) {
+        a.href = (cfg.stripeLinks && cfg.stripeLinks[key]) || p.stripeLink;
         a.removeAttribute("target");
       } else if (p.fallbackUrl) {
         a.href = p.fallbackUrl;
