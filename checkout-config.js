@@ -12,11 +12,11 @@ window.AHL_CHECKOUT_CONFIG = {
   "socialLinks": {
     "pinterest": {
       "label": "Pinterest",
-      "url": ""
+      "url": "https://www.pinterest.com/ahlgokits/"
     },
     "youtube": {
       "label": "YouTube",
-      "url": ""
+      "url": "https://www.youtube.com/@AHLGoKits"
     },
     "instagram": {
       "label": "Instagram",

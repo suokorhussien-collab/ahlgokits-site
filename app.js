@@ -101,12 +101,25 @@
   var cfg = window.AHL_CHECKOUT_CONFIG;
   var links = (cfg && cfg.socialLinks) || {};
   document.querySelectorAll("a[data-social-key]").forEach(function (a) {
-    var s = links[a.getAttribute("data-social-key")];
+    var key = a.getAttribute("data-social-key");
+    var s = links[key];
+    var li = a.closest ? a.closest("li") : a.parentElement;
     if (s && /^https:\/\//.test(s.url || "")) {
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       a.removeAttribute("aria-disabled"); a.removeAttribute("role");
       var t = "AHLGoKits on " + (s.label || "");
       a.title = t; a.setAttribute("aria-label", t); a.classList.add("is-live");
+      if (li) {
+        li.removeAttribute("hidden");
+        li.style.removeProperty("display");
+        li.removeAttribute("aria-hidden");
+        li.setAttribute("data-channel-status", "live");
+      }
+    } else if (li) {
+      li.hidden = true;
+      li.style.display = "none";
+      li.setAttribute("aria-hidden", "true");
+      li.setAttribute("data-channel-status", "pending");
     }
   });
 })();
