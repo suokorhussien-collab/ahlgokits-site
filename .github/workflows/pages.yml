@@ -10,7 +10,7 @@ jobs:
           base64 -d og-cover.png.b64 > og-cover.png
           base64 -d favicon.ico.b64 > favicon.ico
           base64 -d avatar-256.png.b64 > avatar-256.png
-          mkdir out && cp -r *.html styles.css app.js robots.txt sitemap.xml .nojekyll CNAME og-cover.png favicon.ico favicon.svg avatar-256.png checkout-config.js out/
+          mkdir out && cp -r *.html styles.css app.js reviews.json robots.txt sitemap.xml .nojekyll CNAME og-cover.png favicon.ico favicon.svg avatar-256.png checkout-config.js out/
           if [ -d delivery ]; then cp -r delivery out/; fi
           cd out && git init -b gh-pages && git add -A
           git -c user.name=ahlgokits-bot -c user.email=bot@users.noreply.github.com commit -m deploy
