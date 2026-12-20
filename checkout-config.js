@@ -20,7 +20,7 @@ window.AHL_CHECKOUT_CONFIG = {
     },
     "instagram": {
       "label": "Instagram",
-      "url": ""
+      "url": "https://www.instagram.com/ahlgo_kits/"
     },
     "tiktok": {
       "label": "TikTok",
