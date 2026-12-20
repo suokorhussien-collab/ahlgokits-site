@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave a Verified Buyer Review — AHLGoKits</title>
+  <meta name="description" content="Share your verified customer experience with your AHLGoKits digital template or 2027 planner kit.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .review-page-wrap {
+      padding: 64px 0 88px;
+    }
+    .review-card-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-md);
+    }
+    .review-card-shell h1 {
+      margin: 12px 0 10px;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .review-intro {
+      color: var(--ink-muted);
+      margin: 0 0 28px;
+      font-size: 0.98rem;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin-bottom: 7px;
+      color: var(--ink);
+    }
+    .form-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface);
+    }
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 1.9rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #d4cfc5;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star-btn:hover,
+    .star-btn.active {
+      color: var(--gold);
+      transform: scale(1.08);
+    }
+    .star-label-text {
+      margin-left: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .review-status {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .review-status.success {
+      display: block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+    }
+    .review-status.fallback {
+      display: block;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--ink);
+    }
+    .review-status.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #dc2626;
+      color: #991b1b;
+    }
+    .compliance-note {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 640px) {
+      .review-card-shell { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="AHLGoKits Home">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span>AHLGoKits</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#catalog">2027 Kits</a></li>
+          <li><a href="index.html#bundles">Mega Bundles</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#guarantee">14-Day Guarantee</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">&larr; Back to Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="review-page-wrap">
+    <div class="container">
+      <div class="review-card-shell">
+        <span class="eyebrow">Verified Buyer Feedback</span>
+        <h1>Share Your Experience with AHLGoKits</h1>
+        <p class="review-intro">
+          Thank you for purchasing from AHLGoKits. Your honest feedback helps fellow salon owners, estheticians, and solopreneurs choose the right 2027 kit. Every submission is verified against a confirmed order before publication.
+        </p>
+
+        <form id="verified-review-form" novalidate>
+          <div class="form-group">
+            <label id="rating-label">Overall Rating *</label>
+            <div class="star-picker" role="radiogroup" aria-labelledby="rating-label">
+              <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="1 star">&#9733;</button>
+              <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">&#9733;</button>
+              <span class="star-label-text" id="star-label-text">Select a rating</span>
+            </div>
+            <input type="hidden" id="rating-value" name="rating" value="" required>
+          </div>
+
+          <div class="form-group">
+            <label for="product-select">Product Purchased *</label>
+            <select id="product-select" name="product" class="form-control" required>
+              <option value="">— Select your digital kit —</option>
+              <option value="Solopreneur Business Mega Bundle">Solopreneur Business Mega Bundle</option>
+              <option value="Esthetician Studio Mega Bundle">Esthetician Studio Mega Bundle</option>
+              <option value="Salon and Spa Mega Bundle">Salon and Spa Mega Bundle</option>
+              <option value="Nail Tech Complete Business Bundle">Nail Tech Complete Business Bundle</option>
+              <option value="Hair Stylist Complete Business Bundle">Hair Stylist Complete Business Bundle</option>
+              <option value="Budget Planner 2027">Budget Planner 2027</option>
+              <option value="ADHD Planner 2027">ADHD Planner 2027</option>
+              <option value="Solopreneur Planner 2027">Solopreneur Planner 2027</option>
+              <option value="Lumina Ledger — Esthetician Bookkeeping 2027">Lumina Ledger — Esthetician Bookkeeping 2027</option>
+              <option value="Lumina Social — Esthetician Social Media Kit">Lumina Social — Esthetician Social Media Kit</option>
+              <option value="Salon Price List & Booking Flyer">Salon Price List &amp; Booking Flyer</option>
+              <option value="Auto Repair Shop Business Kit 2027">Auto Repair Shop Business Kit 2027</option>
+              <option value="Hair Stylist Ledger 2027">Hair Stylist Ledger 2027</option>
+              <option value="Nail Tech Ledger 2027">Nail Tech Ledger 2027</option>
+              <option value="Massage Therapist Ledger 2027">Massage Therapist Ledger 2027</option>
+              <option value="Other AHLGoKits Digital Kit">Other AHLGoKits Digital Kit</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="display-name">Display Name / Role *</label>
+            <input type="text" id="display-name" name="display_name" class="form-control" placeholder="e.g., Sarah M. — Salon Owner" maxlength="80" required>
+            <span class="form-hint">Shown publicly alongside your verified review.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="order-email">Order Email Address *</label>
+            <input type="email" id="order-email" name="order_email" class="form-control" placeholder="you@example.com" required>
+            <span class="form-hint">Used strictly to verify your purchase — never published or shared.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="review-text">Your Review *</label>
+            <textarea id="review-text" name="review_text" class="form-control" placeholder="What did you like most, how are you using the kit, and what could be even better?" minlength="15" maxlength="1500" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submit-review-btn" style="width:100%">Submit Verified Review</button>
+
+          <div id="review-status" class="review-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <p class="compliance-note">
+          <strong>Review Verification Policy:</strong> AHLGoKits publishes only genuine customer reviews tied to confirmed orders. We never purchase, edit for sentiment, or fabricate reviews. Need help with your download? Email <a href="mailto:support@ahlgokits.com" style="color:var(--accent);text-decoration:underline;">support@ahlgokits.com</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 AHLGoKits. All rights reserved. Designed by AHLGoKits.</span>
+        <span>All prices listed in USD ($). Instant Digital Downloads.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var labels = { 1: "1 / 5 — Poor", 2: "2 / 5 — Fair", 3: "3 / 5 — Good", 4: "4 / 5 — Very Good", 5: "5 / 5 — Excellent" };
+      var stars = Array.prototype.slice.call(document.querySelectorAll(".star-btn"));
+      var ratingInput = document.getElementById("rating-value");
+      var labelText = document.getElementById("star-label-text");
+      var form = document.getElementById("verified-review-form");
+      var submitBtn = document.getElementById("submit-review-btn");
+      var statusBox = document.getElementById("review-status");
+      var selectedRating = 0;
+
+      function paintStars(val) {
+        stars.forEach(function (btn) {
+          var v = Number(btn.getAttribute("data-value"));
+          btn.classList.toggle("active", v <= val);
+          btn.setAttribute("aria-checked", v === selectedRating ? "true" : "false");
+        });
+      }
+
+      stars.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectedRating = Number(btn.getAttribute("data-value"));
+          ratingInput.value = String(selectedRating);
+          labelText.textContent = labels[selectedRating] || "";
+          paintStars(selectedRating);
+        });
+        btn.addEventListener("mouseenter", function () {
+          paintStars(Number(btn.getAttribute("data-value")));
+        });
+      });
+
+      var picker = document.querySelector(".star-picker");
+      if (picker) {
+        picker.addEventListener("mouseleave", function () { paintStars(selectedRating); });
+      }
+
+      function showStatus(type, htmlContent) {
+        statusBox.className = "review-status " + type;
+        statusBox.innerHTML = htmlContent;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var product = document.getElementById("product-select").value.trim();
+        var displayName = document.getElementById("display-name").value.trim();
+        var orderEmail = document.getElementById("order-email").value.trim();
+        var reviewText = document.getElementById("review-text").value.trim();
+
+        if (!selectedRating) {
+          showStatus("error", "Please select a star rating from 1 to 5.");
+          return;
+        }
+        if (!product || !displayName || !orderEmail || reviewText.length < 15) {
+          showStatus("error", "Please complete all required fields (review must be at least 15 characters).");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Review...";
+
+        var payload = {
+          _subject: "New Verified Buyer Review — AHLGoKits (" + selectedRating + "/5)",
+          _template: "table",
+          _captcha: "false",
+          Brand: "AHLGoKits",
+          Rating: selectedRating + " / 5",
+          Product: product,
+          Display_Name: displayName,
+          Order_Email: orderEmail,
+          Review: reviewText,
+          Submitted_At: new Date().toISOString()
+        };
+
+        fetch("https://formsubmit.co/ajax/support@ahlgokits.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function () {
+            showStatus("success", "<strong>Thank you</strong> — your review has been received and will be published once your order email is verified.");
+            form.reset();
+            selectedRating = 0;
+            ratingInput.value = "";
+            labelText.textContent = "Select a rating";
+            paintStars(0);
+          })
+          .catch(function () {
+            var subject = encodeURIComponent("Verified Buyer Review — AHLGoKits (" + selectedRating + "/5)");
+            var body = encodeURIComponent(
+              "Rating: " + selectedRating + " / 5\n" +
+              "Product: " + product + "\n" +
+              "Display Name / Role: " + displayName + "\n" +
+              "Order Email: " + orderEmail + "\n\n" +
+              "Review:\n" + reviewText
+            );
+            var mailtoUrl = "mailto:support@ahlgokits.com?subject=" + subject + "&body=" + body;
+            showStatus(
+              "fallback",
+              "Direct submission was blocked by your network or browser extension. You can send your pre-filled review in one click via email:<br><br>" +
+              '<a class="btn btn-primary btn-sm" href="' + mailtoUrl + '">Send Review via Email &rarr;</a>'
+            );
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Verified Review";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

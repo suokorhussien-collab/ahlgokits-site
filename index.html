@@ -538,6 +538,193 @@
       </div>
     </section>
 
+
+    <!-- Verified Customer Reviews (auto-hidden while reviews.json is empty) -->
+    <section class="section" id="reviews" style="display:none" aria-label="Verified Customer Reviews">
+      <style>
+        #reviews .reviews-summary {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-md);
+          padding: 20px 24px;
+          margin-bottom: 28px;
+          box-shadow: var(--shadow-sm);
+        }
+        #reviews .reviews-score {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+        #reviews .reviews-avg {
+          font-size: 2rem;
+          font-weight: 800;
+          color: var(--ink);
+          line-height: 1;
+        }
+        #reviews .reviews-stars {
+          color: var(--gold);
+          font-size: 1.15rem;
+          letter-spacing: 2px;
+        }
+        #reviews .reviews-count {
+          font-size: 0.9rem;
+          color: var(--ink-muted);
+          margin-top: 2px;
+        }
+        #reviews .reviews-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+          gap: 20px;
+        }
+        #reviews .review-card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-md);
+          padding: 24px;
+          box-shadow: var(--shadow-sm);
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        #reviews .review-card-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+        #reviews .review-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: var(--accent);
+          background: var(--accent-soft);
+          padding: 4px 10px;
+          border-radius: 999px;
+        }
+        #reviews .review-body {
+          margin: 0;
+          color: var(--ink);
+          font-size: 0.96rem;
+          line-height: 1.65;
+          flex: 1;
+        }
+        #reviews .review-footer {
+          border-top: 1px solid var(--border);
+          padding-top: 12px;
+          font-size: 0.86rem;
+          color: var(--ink-muted);
+        }
+        #reviews .review-author {
+          font-weight: 700;
+          color: var(--ink);
+        }
+        #reviews .review-product {
+          display: block;
+          margin-top: 2px;
+          font-size: 0.82rem;
+        }
+      </style>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Verified Buyer Feedback</span>
+          <h2>What Verified Customers Say</h2>
+          <p>Every review published here is tied to a confirmed AHLGoKits order.</p>
+        </div>
+        <div class="reviews-summary">
+          <div class="reviews-score">
+            <span class="reviews-avg" id="reviews-avg-num"></span>
+            <div>
+              <div class="reviews-stars" id="reviews-avg-stars" aria-hidden="true"></div>
+              <div class="reviews-count" id="reviews-count-text"></div>
+            </div>
+          </div>
+          <span class="review-badge">&#10003; 100% Order-Verified Reviews</span>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+      <script>
+        (function () {
+          var section = document.getElementById("reviews");
+          var grid = document.getElementById("reviews-grid");
+          var avgNum = document.getElementById("reviews-avg-num");
+          var avgStars = document.getElementById("reviews-avg-stars");
+          var countText = document.getElementById("reviews-count-text");
+          if (!section || !grid) return;
+
+          function renderStars(n) {
+            var full = Math.max(1, Math.min(5, Math.round(n)));
+            return "\u2605".repeat(full) + "\u2606".repeat(5 - full);
+          }
+
+          fetch("reviews.json", { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (data) {
+              if (!Array.isArray(data) || data.length === 0) return;
+              var valid = data.filter(function (item) {
+                return item && typeof item.rating === "number" && item.rating >= 1 && item.rating <= 5 && typeof item.review === "string" && item.review.trim().length > 0;
+              });
+              if (valid.length === 0) return;
+
+              var total = valid.reduce(function (sum, item) { return sum + item.rating; }, 0);
+              var avg = total / valid.length;
+              avgNum.textContent = avg.toFixed(1) + " / 5";
+              avgStars.textContent = renderStars(avg);
+              countText.textContent = "Based on " + valid.length + " verified buyer " + (valid.length === 1 ? "review" : "reviews");
+
+              valid.forEach(function (item) {
+                var card = document.createElement("article");
+                card.className = "review-card";
+
+                var top = document.createElement("div");
+                top.className = "review-card-top";
+                var stars = document.createElement("div");
+                stars.className = "reviews-stars";
+                stars.setAttribute("aria-label", item.rating + " out of 5 stars");
+                stars.textContent = renderStars(item.rating);
+                var badge = document.createElement("span");
+                badge.className = "review-badge";
+                badge.textContent = "\u2713 Verified Buyer";
+                top.appendChild(stars);
+                top.appendChild(badge);
+
+                var body = document.createElement("p");
+                body.className = "review-body";
+                body.textContent = item.review.trim();
+
+                var footer = document.createElement("div");
+                footer.className = "review-footer";
+                var author = document.createElement("span");
+                author.className = "review-author";
+                author.textContent = (item.name && item.name.trim()) ? item.name.trim() : "Verified Customer";
+                footer.appendChild(author);
+
+                if (item.product && item.product.trim()) {
+                  var prod = document.createElement("span");
+                  prod.className = "review-product";
+                  prod.textContent = "Purchased: " + item.product.trim() + (item.date ? " \u00b7 " + item.date : "");
+                  footer.appendChild(prod);
+                }
+
+                card.appendChild(top);
+                card.appendChild(body);
+                card.appendChild(footer);
+                grid.appendChild(card);
+              });
+
+              section.style.display = "block";
+            })
+            .catch(function () { /* keep hidden on error */ });
+        })();
+      </script>
+    </section>
+
     <!-- FAQ Accordion -->
     <section class="section section-alt" id="faq">
       <div class="container">
