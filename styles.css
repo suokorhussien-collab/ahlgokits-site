@@ -1055,7 +1055,10 @@ a:focus-visible, button:focus-visible {
 
 /* Social channel icons */
 .social-links { list-style: none; display: flex; gap: 10px; padding: 0; margin: 14px 0 0; flex-wrap: wrap; }
-.social-link { display: inline-flex; align-items: center; justify-content: [+499 bytes at .content[1].resource.text]
+.social-link { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #fbf6ec; color: #146c53; border: 1px solid rgba(20,108,83,.25); transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+.social-link[aria-disabled="true"] { opacity: .55; cursor: default; }
+.social-link.is-live:hover, .social-link.is-live:focus-visible { background: #146c53; color: #fbf6ec; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20,108,83,.25); outline: 2px solid #b87a1e; outline-offset: 2px; }
+
 /* Secondary Etsy option — intentionally quieter than the primary direct-checkout CTA */
 .etsy-alt { margin-top: 8px; text-align: center; }
 .btn-etsy { display: inline-flex; width: 100%; font-size: 0.82rem; font-weight: 500; padding: 7px 12px; border-radius: 8px; background: transparent; color: var(--ink); border: 1px solid var(--border); box-shadow: none; opacity: 0.85; }
