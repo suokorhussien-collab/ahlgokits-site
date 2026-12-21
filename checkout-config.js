@@ -51,7 +51,9 @@ window.AHL_CHECKOUT_CONFIG = {
     "listing-4626492962": "https://buy.stripe.com/eVq8wO2Jl1rVg4T4LAeQM0b",
     "listing-4626513406": "https://buy.stripe.com/bJe5kC1FhgmP2e32DseQM0c",
     "listing-4626513836": "https://buy.stripe.com/dRm4gy6ZBgmPcSH5PEeQM0d",
-    "listing-4626521434": "https://buy.stripe.com/bJe4gybfR4E76ujdi6eQM0e"
+    "listing-4626521434": "https://buy.stripe.com/bJe4gybfR4E76ujdi6eQM0e",
+    "salon-welcome-service-guide-deck": "https://buy.stripe.com/6oU14m97JgmPbODa5UeQM0i",
+    "salon-onboarding-policies-deck": "https://buy.stripe.com/5kQ3cubfR2vZcSH2DseQM0j"
   },
   "storeUrl": "https://www.etsy.com/shop/AHLGoKits",
   "payhip": {
