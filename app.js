@@ -123,3 +123,30 @@
     }
   });
 })();
+
+(function () {
+  // Secondary marketplace option (t2402u): small "Prefer Etsy?" link under each direct-checkout button.
+  var cfg = window.AHL_CHECKOUT_CONFIG;
+  if (!cfg || !cfg.products) return;
+  var map = {};
+  Object.keys(cfg.products).forEach(function (k) {
+    var p = cfg.products[k];
+    var stripe = (cfg.stripeLinks && cfg.stripeLinks[k]) || p.stripeLink || "";
+    if (stripe && /^https:\/\/www\.etsy\.com\/listing\/\d+$/.test(p.fallbackUrl || "")) map[stripe] = p.fallbackUrl;
+  });
+  document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function (a) {
+    var etsy = map[a.getAttribute("href")];
+    if (!etsy || a.getAttribute("data-etsy-alt") === "1") return;
+    a.setAttribute("data-etsy-alt", "1");
+    var wrap = document.createElement("div");
+    wrap.className = "etsy-alt";
+    var e = document.createElement("a");
+    e.href = etsy; e.target = "_blank"; e.rel = "noopener noreferrer";
+    e.className = "btn btn-etsy";
+    e.textContent = "Prefer Etsy? Buy on Etsy";
+    wrap.appendChild(e);
+    var footer = a.closest ? a.closest(".card-footer") : null;
+    var anchor = footer || a;
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+  });
+})();
